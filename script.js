@@ -99,8 +99,8 @@ document.querySelector('#next-question').addEventListener('click', () => {
 renderQuiz();
 document.querySelector('.menu-toggle').addEventListener('click', () => document.querySelector('.topbar').classList.toggle('nav-open'));
 
-// Live NSE quote paper-trading practice. Quotes come from the local Groww proxy;
-// all order fills and balances remain virtual and are stored only in this browser.
+// Fictional sample prices for an educational paper-trading demo. These are not
+// live market quotes; all orders and balances are virtual and stay in this browser.
 const marketAssets = [{
     id: 'NSE_RELIANCE',
     name: 'Reliance Industries',
@@ -127,13 +127,19 @@ const market = {
     selected: marketAssets[0].id,
     holdings: {},
     history: [],
-    quotes: {},
+    quotes: {
+        NSE_RELIANCE: 1425.00,
+        NSE_TCS: 3180.00,
+        NSE_HDFCBANK: 1680.00,
+        NSE_INFOSYS: 1475.00,
+        NSE_SBIN: 625.00
+    },
     lastUpdate: null,
     connected: false,
     loading: false
 };
 try {
-    const saved = JSON.parse(localStorage.getItem('marketwise-groww-paper-account') || 'null');
+    const saved = JSON.parse(localStorage.getItem('gokhe-stock-fictional-paper-account') || 'null');
     if (saved) {
         market.cash = saved.cash ?? market.cash;
         market.selected = saved.selected ?? market.selected;
@@ -143,7 +149,7 @@ try {
 } catch {}
 function persistMarket() {
     try {
-        localStorage.setItem('marketwise-groww-paper-account', JSON.stringify({
+        localStorage.setItem('gokhe-stock-fictional-paper-account', JSON.stringify({
             cash: market.cash,
             selected: market.selected,
             holdings: market.holdings,
@@ -167,7 +173,7 @@ function renderMarket() {
     const list = document.querySelector('#asset-list');
     list.innerHTML = marketAssets.map(a => {
         const price = quotePrice(a.id);
-        return `<button class="asset-row ${a.id === market.selected ? 'active' : ''}" data-asset="${a.id}"><span class="asset-name"><strong>${a.symbol}</strong><small>NSE · ${a.name}</small></span><span class="asset-price">${price === null ? '—' : inr(price)}<small>LIVE LTP</small></span></button>`
+        return `<button class="asset-row ${a.id === market.selected ? 'active' : ''}" data-asset="${a.id}"><span class="asset-name"><strong>${a.symbol}</strong><small>NSE · ${a.name}</small></span><span class="asset-price">${price === null ? '—' : inr(price)}<small>FICTIONAL</small></span></button>`
     }
     ).join('');
     list.querySelectorAll('[data-asset]').forEach(b => b.addEventListener('click', () => {
@@ -206,46 +212,9 @@ function renderMarket() {
     hist.innerHTML = market.history.length ? `<table class="history-table"><thead><tr><th>TYPE</th><th>STOCK</th><th>QTY</th><th>VIRTUAL FILL</th><th>TOTAL</th><th>TIME</th></tr></thead><tbody>${market.history.map(t => `<tr><td class="${t.type === 'BUY' ? 'buy-text' : 'sell-text'}">${t.type}</td><td>${t.symbol}</td><td>${t.quantity}</td><td>${inr(t.price)}</td><td>${inr(t.total)}</td><td>${t.time}</td></tr>`).join('')}</tbody></table>` : '<div class="history-empty">Your paper trades will appear here.</div>';
     const status = document.querySelector('#feed-status')
       , feedTime = document.querySelector('#feed-time');
-    if (market.lastUpdate) {
-        status.innerHTML = market.connected ? '<i></i> GROWW FEED CONNECTED' : '<i></i> QUOTES MAY BE STALE';
-        status.classList.toggle('feed-live', market.connected);
-        feedTime.textContent = `Last quote received ${new Date(market.lastUpdate).toLocaleTimeString('en-IN', {
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit'
-        })} IST${market.connected ? ' · Refreshing every 3 seconds.' : ' · ' + (market.error || 'Retrying…')}`
-    } else if (!market.loading) {
-        status.innerHTML = '<i></i> WAITING FOR FEED';
-        status.classList.remove('feed-live');
-        feedTime.textContent = market.error || 'Waiting for Groww quotes…'
-    }
-}
-async function refreshGrowwQuotes() {
-    if (market.loading)
-        return;
-    market.loading = true;
-    try {
-        const response = await fetch('/api/quotes', {
-            cache: 'no-store'
-        });
-        const data = await response.json();
-        if (!response.ok || data.status !== 'SUCCESS')
-            throw new Error(data.message || 'Unable to get Groww quotes.');
-        for (const [symbol,ltp] of Object.entries(data.quotes || {})) {
-            if (Number.isFinite(Number(ltp)))
-                market.quotes[symbol] = Number(ltp)
-        }
-        market.lastUpdate = data.asOf;
-        market.connected = true;
-        market.error = null;
-        persistMarket()
-    } catch (e) {
-        market.connected = false;
-        market.error = e.message === 'Failed to fetch' ? 'Start the local server and set your Groww API access token.' : e.message
-    } finally {
-        market.loading = false;
-        renderMarket()
-    }
+    status.innerHTML = '<i></i> DEMO PRICES ONLY';
+    status.classList.remove('feed-live');
+    feedTime.textContent = 'Fictional sample prices · Not live market data';
 }                                               
 function executePaperTrade(type) {
     const a = assetById(market.selected)
@@ -259,7 +228,7 @@ function executePaperTrade(type) {
         return
     }
     if (price === null) {
-        msg.textContent = 'Waiting for a live Groww quote before accepting paper trades.';
+        msg.textContent = 'A sample price is unavailable for this demo stock.';
         msg.classList.add('error');
         return
     }
@@ -320,8 +289,6 @@ document.querySelector('#reset-paper').addEventListener('click', () => {
 }
 );
 renderMarket();
-refreshGrowwQuotes();
-setInterval(refreshGrowwQuotes, 3000);
 
 
 // Reveal content as it enters and leaves the viewport so it animates on both

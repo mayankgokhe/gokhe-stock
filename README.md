@@ -22,9 +22,9 @@ python3 -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
-## Quote feed note
+## Paper-trading note
 
-The paper-trading section requests quotes from `/api/quotes`. This repository contains the front-end only; a compatible local quote-service backend is needed for live quotes. Without it, the lessons, risk calculator, and quiz still work, while the paper-trading quote feed remains disconnected. No real trades are placed.
+The practice portfolio uses fictional sample prices included in the front-end. It does not display live market data or send real orders. Balances and practice trades are stored in the visitor's browser only. This project is for learning and is not investment advice.
 
 All examples are for education and are not investment advice.
 
