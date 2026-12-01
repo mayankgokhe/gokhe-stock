@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" stroke="#8aa0be" stroke-opacity=".13" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0c1426" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#0c1426" stop-opacity=".7"/>
+    </linearGradient>
+  </defs>
+  <path fill="#0c1426" d="M0 0h1600v1000H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v1000H0z"/>
+  <g stroke="#39d6a0" stroke-opacity=".3" stroke-width="2">
+    <path d="M40 770 170 720 300 745 430 620 560 658 690 500 820 548 950 390 1080 435 1210 310 1340 360 1470 205 1580 230"/>
+    <path d="M40 870 170 825 300 840 430 785 560 810 690 730 820 760 950 675 1080 700 1210 620 1340 635 1470 550 1580 570" stroke="#6a8cbb" stroke-opacity=".2"/>
+  </g>
+  <g stroke-width="3">
+    <path stroke="#39d6a0" stroke-opacity=".28" d="M115 370v170m0-125h26v75h-26zM245 310v205m0-160h26v95h-26zM375 440v185m0-140h26v80h-26zM505 270v210m0-160h26v95h-26zM635 350v180m0-130h26v85h-26zM765 200v210m0-155h26v90h-26zM895 290v175m0-130h26v75h-26zM1025 150v200m0-150h26v85h-26zM1155 215v175m0-130h26v75h-26zM1285 105v195m0-150h26v90h-26zM1415 160v180m0-140h26v80h-26z"/>
+    <path stroke="#e0aa63" stroke-opacity=".2" d="M180 570v140m0-100h26v60h-26zM440 690v130m0-90h26v50h-26zM700 590v125m0-90h26v50h-26zM960 520v145m0-100h26v65h-26zM1220 450v135m0-95h26v55h-26zM1480 400v135m0-100h26v60h-26z"/>
+  </g>
+  <path fill="url(#fade)" d="M0 0h1600v1000H0z"/>
+</svg>
