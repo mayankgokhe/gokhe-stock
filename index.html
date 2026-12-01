@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn market basics, understand risk, and practice with virtual money on Gokhe Stock.">
+    <meta name="theme-color" content="#0b1220">
+    <title>Gokhe Stock — Learn the Market, Manage Risk</title>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("gokhe-stock-theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch {}
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+            <a class="brand" href="#home">
+                <span class="brand-mark">GS</span>
+                Gokhe Stock<span class="period">.</span>
+            </a>
+            <nav>
+                <a href="#learn">Learn</a>
+                <a href="#chart-guide">Charts</a>
+                <a href="#paper-trading">Practice</a>
+                <a href="#glossary">Glossary</a>
+                <a href="#about">About</a>
+            </nav>
+            <a class="nav-cta" href="#learn">
+                Start learning <span>↗</span>
+            </a>
+            <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+                <span aria-hidden="true">☼</span>
+            </button>
+            <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+        </header>
+        <main id="home">
+            <section class="hero wrap">
+                <div class="hero-copy">
+                    <div class="eyebrow">
+                        <span class="live-dot"></span>
+                        YOUR MARKETS, MADE CLEAR
+                    </div>
+                    <h1>
+                        Learn to read<br>
+                        the <em>market.</em>
+                    </h1>
+                    <p class="hero-sub">A calmer, clearer way to understand trading in India. Build your knowledge before you put your money at risk.</p>
+                    <div class="hero-actions">
+                        <a class="button primary" href="#learn">
+                            Explore the basics <span>↓</span>
+                        </a>
+                        <a class="text-link" href="#simulator">
+                            Try the risk calculator <span>↗</span>
+                        </a>
+                    </div>
+                    <div class="hero-note">
+                        <span class="avatar-stack">
+                            <b>✳</b>
+                            <b>↗</b>
+                            <b>◌</b>
+                        </span>
+                        <span>
+                            Made for curious beginners<br>
+                            <strong>Learn at your own pace</strong>
+                        </span>
+                    </div>
+                </div>
+                <div class="hero-art">
+                    <div class="art-top">
+                        <span>MARKET SNAPSHOT</span>
+                        <span class="mono">EDUCATIONAL VIEW</span>
+                    </div>
+                    <div class="chart-label">
+                        <span>Price action</span>
+                        <span class="chart-range">1D　1W　1M　1Y</span>
+                    </div>
+                    <div class="chart-meta">
+                        <strong>How price moves</strong>
+                        <span class="chart-badge">CONCEPTUAL</span>
+                    </div>
+                    <svg class="chart" viewBox="0 0 600 260" preserveAspectRatio="none" aria-label="Illustrative price chart">
+                        <defs>
+                            <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
+                                <stop offset="0" stop-color="#9bce85" stop-opacity=".28"/>
+                                <stop offset="1" stop-color="#9bce85" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                        <g class="grid">
+                            <path d="M0 30H600M0 85H600M0 140H600M0 195H600M0 250H600"/>
+                        </g>
+                        <path class="area" d="M0 207 C30 198 38 214 63 185 S93 182 113 160 S148 183 171 148 S207 153 227 129 S260 142 279 116 S312 143 335 106 S362 112 381 83 S420 111 442 74 S469 91 488 57 S523 75 545 41 S572 58 600 23 V260 H0Z"/>
+                        <path class="line" d="M0 207 C30 198 38 214 63 185 S93 182 113 160 S148 183 171 148 S207 153 227 129 S260 142 279 116 S312 143 335 106 S362 112 381 83 S420 111 442 74 S469 91 488 57 S523 75 545 41 S572 58 600 23"/>
+                        <circle cx="545" cy="41" r="5" class="point"/>
+                    </svg>
+                    <div class="axis">
+                        <span>09:00</span>
+                        <span>11:00</span>
+                        <span>13:00</span>
+                        <span>15:00</span>
+                    </div>
+                    <div class="chart-foot">
+                        <span>
+                            <i></i>
+                            Example only — not live market data
+                        </span>
+                        <span class="mono">01 / 03</span>
+                    </div>
+                    <div class="floating-card">
+                        <span class="float-icon">↗</span>
+                        <span>
+                            <small>UP NEXT</small>
+                            <strong>Price &amp; patterns</strong>
+                        </span>
+                        <span class="float-arrow">→</span>
+                    </div>
+                </div>
+            </section>
+            <div class="ticker">
+                <div>
+                    <span>LEARN THE LANGUAGE</span>
+                    ·　 RISK FIRST　·　 PRACTICE WITHOUT PRESSURE　·　 BUILD YOUR FOUNDATION　·　
+                </div>
+            </div>
+            <section class="section wrap" id="learn">
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">01 / THE FOUNDATIONS</div>
+                        <h2>
+                            Start with the <em>why.</em>
+                        </h2>
+                    </div>
+                    <p>Trading is a skill set, not a shortcut. Get comfortable with the building blocks before putting them together.</p>
+                </div>
+                <div class="lesson-grid">
+                    <article class="lesson-card featured">
+                        <div class="card-top">
+                            <span class="lesson-icon green">◷</span>
+                            <span class="lesson-tag">THE BASICS · 5 MIN</span>
+                        </div>
+                        <h3>What is trading?</h3>
+                        <p>Understand what traders do, how markets bring buyers and sellers together, and how trading differs from investing.</p>
+                        <a href="#lesson-detail" class="card-link" data-lesson="trading">
+                            Read the lesson <span>↗</span>
+                        </a>
+                        <div class="card-watermark">01</div>
+                    </article>
+                    <article class="lesson-card">
+                        <div class="card-top">
+                            <span class="lesson-icon yellow">⌁</span>
+                            <span class="lesson-tag">MARKET MECHANICS · 7 MIN</span>
+                        </div>
+                        <h3>Price, orders &amp; liquidity</h3>
+                        <p>Learn how bids, asks, spreads, and order types shape the price you see.</p>
+                        <a href="#lesson-detail" class="card-link" data-lesson="orders">
+                            Read the lesson <span>↗</span>
+                        </a>
+                        <div class="card-watermark">02</div>
+                    </article>
+                    <article class="lesson-card">
+                        <div class="card-top">
+                            <span class="lesson-icon coral">⌖</span>
+                            <span class="lesson-tag">RISK MANAGEMENT · 6 MIN</span>
+                        </div>
+                        <h3>Risk before reward</h3>
+                        <p>Explore position sizing, potential loss, and why a plan matters more than a prediction.</p>
+                        <a href="#lesson-detail" class="card-link" data-lesson="risk">
+                            Read the lesson <span>↗</span>
+                        </a>
+                        <div class="card-watermark">03</div>
+                    </article>
+                </div>
+            </section>
+            <section class="chart-guide-section" id="chart-guide">
+                <div class="wrap chart-guide-layout">
+                    <div class="chart-guide-copy">
+                        <div class="eyebrow">02 / READ A CHART</div>
+                        <h2>Every candle tells a <em>small story.</em></h2>
+                        <p>A candlestick summarizes how a price moved during one chosen time period. Start with four simple clues:</p>
+                        <div class="candle-legend">
+                            <div><span class="legend-swatch high-low"></span><span><strong>Wick</strong><small>Highest and lowest prices</small></span></div>
+                            <div><span class="legend-swatch candle-body"></span><span><strong>Body</strong><small>Opening and closing prices</small></span></div>
+                        </div>
+                        <p class="chart-guide-note">Green means the close was above the open in this example. Red means it closed below. A candle alone cannot predict what happens next.</p>
+                    </div>
+                    <div class="candle-card" role="img" aria-label="Illustrative candlestick chart showing fictional price movements">
+                        <div class="candle-card-head"><span>FICTIONAL PRICE EXAMPLE</span><span>5 PERIODS</span></div>
+                        <div class="candle-chart">
+                            <div class="price-labels"><span>Higher</span><span></span><span></span><span>Lower</span></div>
+                            <div class="candle-grid">
+                                <i></i><i></i><i></i><i></i>
+                                <span class="candle red c1"><b></b></span>
+                                <span class="candle green c2"><b></b></span>
+                                <span class="candle green c3"><b></b></span>
+                                <span class="candle red c4"><b></b></span>
+                                <span class="candle green c5"><b></b></span>
+                            </div>
+                            <div class="period-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+                        </div>
+                        <div class="candle-key"><span><i class="up-key"></i>Closed higher</span><span><i class="down-key"></i>Closed lower</span></div>
+                        <div class="candle-facts"><div><strong>Open</strong><span>Price at the start</span></div><div><strong>Close</strong><span>Price at the end</span></div><div><strong>High / low</strong><span>Range during the period</span></div></div>
+                    </div>
+                </div>
+            </section>
+            <section class="detail-band" id="lesson-detail">
+                <div class="wrap detail-layout">
+                    <div>
+                        <div class="eyebrow">YOUR FIRST LESSON</div>
+                        <h2 id="detail-title">Trading, in plain English.</h2>
+                        <p id="detail-intro">Trading means buying and selling financial assets with the aim of managing price changes over time. A market is where those transactions meet.</p>
+                    </div>
+                    <div class="detail-points" id="detail-points">
+                        <div>
+                            <span>01</span>
+                            <p>
+                                <strong>Buyers and sellers</strong>
+                                <br>Every trade has two sides. Prices move as people place orders at different levels.
+                            </p>
+                        </div>
+                        <div>
+                            <span>02</span>
+                            <p>
+                                <strong>Different time horizons</strong>
+                                <br>Some people trade within a day; others hold for weeks. The timeframe changes the risks and decisions.
+                            </p>
+                        </div>
+                        <div>
+                            <span>03</span>
+                            <p>
+                                <strong>Learn before acting</strong>
+                                <br>Markets are uncertain. Education can help you ask better questions, but it cannot remove risk.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section wrap practice" id="simulator">
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">03 / INTERACTIVE PRACTICE</div>
+                        <h2>
+                            Make risk <em>visible.</em>
+                        </h2>
+                    </div>
+                    <p>Try a hypothetical position size. This calculator is for learning only and does not suggest what to trade.</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-left">
+                        <div class="tool-title">
+                            <span class="lesson-icon coral">⌖</span>
+                            <div>
+                                <span class="lesson-tag">POSITION SIZE EXPLORER</span>
+                                <h3>How much could be at risk?</h3>
+                            </div>
+                        </div>
+                        <p>Choose an example account size and risk percentage. See how those assumptions change the amount at risk on one hypothetical trade.</p>
+                        <label for="account">
+                            Example account size <span id="account-value">₹10,000</span>
+                        </label>
+                        <input id="account" type="range" min="1000" max="50000" step="500" value="10000">
+                        <div class="range-labels">
+                            <span>₹1,000</span>
+                            <span>₹50,000</span>
+                        </div>
+                        <label for="risk">
+                            Risk per trade <span id="risk-value">1%</span>
+                        </label>
+                        <input id="risk" type="range" min="0.25" max="3" step="0.25" value="1">
+                        <div class="range-labels">
+                            <span>0.25%</span>
+                            <span>3%</span>
+                        </div>
+                        <div class="tool-disclaimer">A simplified example. Real losses can differ, and stop orders may not execute at the expected price.</div>
+                    </div>
+                    <div class="tool-result">
+                        <div class="result-caption">HYPOTHETICAL AMOUNT AT RISK</div>
+                        <div class="result-amount" id="risk-result">₹100.00</div>
+                        <div class="result-rule"></div>
+                        <div class="result-breakdown">
+                            <span>Account size</span>
+                            <strong id="breakdown-account">₹10,000</strong>
+                        </div>
+                        <div class="result-breakdown">
+                            <span>Risk assumption</span>
+                            <strong id="breakdown-risk">1%</strong>
+                        </div>
+                        <div class="risk-meter">
+                            <span id="risk-meter-fill"></span>
+                        </div>
+                        <div class="result-foot">Illustrative math, not a recommendation.</div>
+                    </div>
+                </div>
+            </section>
+            <section class="quiz-section">
+                <div class="wrap quiz-wrap">
+                    <div>
+                        <div class="eyebrow">04 / QUICK CHECK</div>
+                        <h2>
+                            One question.<br>
+                            <em>One new idea.</em>
+                        </h2>
+                        <p>Build your confidence one concept at a time.</p>
+                    </div>
+                    <div class="quiz-card">
+                        <div class="quiz-progress">
+                            <span>KNOWLEDGE CHECK</span>
+                            <span id="quiz-count">01 / 03</span>
+                        </div>
+                        <h3 id="question">What does a bid price represent?</h3>
+                        <div class="answers" id="answers">
+                            <button data-answer="0">The price a buyer is willing to pay</button>
+                            <button data-answer="1">The price a seller is asking</button>
+                            <button data-answer="2">The average price over a year</button>
+                        </div>
+                        <div class="quiz-feedback" id="feedback"></div>
+                        <button class="next-button" id="next-question" hidden>
+                            Next question <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <section class="section wrap paper-trading" id="paper-trading">
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">05 / LIVE MARKET PRACTICE</div>
+                        <h2>
+                            Practice with <em>pretend money.</em>
+                        </h2>
+                    </div>
+                    <p>Place sample trades with a virtual ₹1,00,000 balance. NSE prices from Groww; your orders use virtual money only.</p>
+                </div>
+                <div class="paper-layout">
+                    <div class="market-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="lesson-tag">PRACTICE MARKET</span>
+                                <h3>NSE stocks</h3>
+                            </div>
+                            <span class="demo-pill" id="feed-status">
+                                <i></i> 
+                                CONNECTING TO GROWW
+                            </span>
+                        </div>
+                        <div class="feed-time" id="feed-time" aria-live="polite">Waiting for Groww quotes…</div>
+                        <div class="asset-list" id="asset-list"></div>
+                        <div class="trade-form">
+                            <div class="selected-asset">
+                                <span>Selected</span>
+                                <strong id="selected-name">RELIANCE</strong>
+                                <span id="selected-price">Waiting…</span>
+                            </div>
+                            <label for="trade-quantity">Quantity</label>
+                            <div class="trade-controls">
+                                <input id="trade-quantity" type="number" min="1" step="1" value="1">
+                                <button id="buy-button" class="trade-buy">Buy</button>
+                                <button id="sell-button" class="trade-sell">Sell</button>
+                            </div>
+                            <div class="trade-message" id="trade-message" aria-live="polite">Paper trades fill at the latest LTP snapshot. No real orders are sent; fees, taxes and slippage are not included.</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-panel">
+                        <div class="portfolio-summary">
+                            <span class="lesson-tag">YOUR PRACTICE PORTFOLIO</span>
+                            <div class="portfolio-value" id="portfolio-value">₹1,00,000.00</div>
+                            <span class="portfolio-caption">Total portfolio value</span>
+                            <div class="portfolio-stats">
+                                <div>
+                                    <span>Virtual cash</span>
+                                    <strong id="cash-value">₹1,00,000.00</strong>
+                                </div>
+                                <div>
+                                    <span>Open P &amp;L</span>
+                                    <strong id="pnl-value">₹0.00</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="holdings">
+                            <div class="holding-head">
+                                <strong>Holdings</strong>
+                                <span id="holding-count">0 assets</span>
+                            </div>
+                            <div id="holdings-list" class="holdings-empty">No holdings yet. Buy a share with virtual cash to start.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="trade-history">
+                    <div class="holding-head">
+                        <strong>Trade history</strong>
+                        <button id="reset-paper" class="reset-button">Reset practice account ↺</button>
+                    </div>
+                    <div id="trade-history-list" class="history-empty">Your trades will appear here.</div>
+                </div>
+            </section>
+            <section class="section wrap glossary" id="glossary">
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">06 / THE LANGUAGE</div>
+                        <h2>
+                            Words worth <em>knowing.</em>
+                        </h2>
+                    </div>
+                    <p>Trading terminology, without the jargon spiral.</p>
+                </div>
+                <div class="terms">
+                    <details>
+                        <summary>
+                            <span>01</span>
+                            <strong>Bid &amp; ask</strong>
+                            <span class="term-short">The two sides of a quote</span>
+                            <b>＋</b>
+                        </summary>
+                        <p>The bid is the highest price a buyer currently offers. The ask is the lowest price a seller currently accepts. The difference is the spread.</p>
+                    </details>
+                    <details>
+                        <summary>
+                            <span>02</span>
+                            <strong>Liquidity</strong>
+                            <span class="term-short">How easily something can trade</span>
+                            <b>＋</b>
+                        </summary>
+                        <p>Liquidity describes how readily an asset can be bought or sold without a large effect on its price. It can change with market conditions.</p>
+                    </details>
+                    <details>
+                        <summary>
+                            <span>03</span>
+                            <strong>Volatility</strong>
+                            <span class="term-short">How much prices fluctuate</span>
+                            <b>＋</b>
+                        </summary>
+                        <p>Volatility is the degree of price variation over time. Higher volatility can mean larger moves in either direction.</p>
+                    </details>
+                    <details>
+                        <summary>
+                            <span>04</span>
+                            <strong>Stop order</strong>
+                            <span class="term-short">An instruction triggered at a price</span>
+                            <b>＋</b>
+                        </summary>
+                        <p>A stop order becomes a market order when its trigger price is reached. Execution price can differ from the trigger, especially in fast markets.</p>
+                    </details>
+                </div>
+            </section>
+            <section class="section wrap about-section" id="about">
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">07 / THE PERSON BEHIND THE PROJECT</div>
+                        <h2>A little <em>about me.</em></h2>
+                    </div>
+                    <p>This learning project brings together my interest in markets and my journey as a student developer.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-monogram" aria-hidden="true">MG</div>
+                    <div class="about-copy">
+                        <span class="lesson-tag">MAYANK GOKHE · FIRST-YEAR STUDENT</span>
+                        <h3>Learning by building.</h3>
+                        <p>I’m learning Java, Python, and JavaScript, and I enjoy exploring ideas through projects. My goal is to become a software engineer and, one day, start a software company. I’m especially interested in building a website that can help students earn money.</p>
+                        <p class="about-hobbies"><strong>Outside coding:</strong> math, solving puzzles, and playing chess.</p>
+                        <div class="social-links" aria-label="Connect with Mayank">
+                            <a href="https://github.com/mayankgokhe/mayankgokhe" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌘</span> GitHub</a>
+                            <a href="https://www.linkedin.com/in/mayank-gokhe-b4b228419/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">in</span> LinkedIn</a>
+                            <a href="https://www.instagram.com/gokhemayank" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◎</span> Instagram</a>
+                            <a href="https://x.com/GokheMayan90232" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">𝕏</span> X</a>
+                            <a href="mailto:mayankgokhe2047@gmail.com"><span aria-hidden="true">✉</span> Email</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="closing">
+                <div class="wrap closing-inner">
+                    <span class="closing-mark">GS</span>
+                    <div>
+                        <div class="eyebrow">A GOOD PLACE TO BEGIN</div>
+                        <h2>
+                            Curiosity first.<br>
+                            <em>Risk awareness always.</em>
+                        </h2>
+                    </div>
+                    <a class="button light" href="#learn">
+                        Revisit the lessons <span>↑</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+        <footer class="wrap footer">
+            <a class="brand" href="#home">
+                <span class="brand-mark">GS</span>
+                Gokhe Stock<span class="period">.</span>
+            </a>
+            <span>Education for curious minds. Not investment advice.</span>
+            <span>© 2026 Gokhe Stock</span>
+        </footer>
+        <script src="script.js"></script>
+    
+
+
+
+</body>
+</html>
